@@ -16,10 +16,41 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+import type { Metadata } from "next";
+import { URL } from "@/lib/constants"
 import { Suspense } from "react";
 import { ImageView } from "./client";
 import { Card } from "@/components/ui/card";
 import { Loader } from "@/components/ui/loader";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const encodedSlug = encodeURIComponent(slug);
+  const imageUrl = `${URL}/${encodedSlug}`;
+
+  return {
+    title: slug,
+    openGraph: {
+      title: slug,
+      type: "website",
+      url: `${URL}/i/${encodedSlug}`,
+      images: [
+        {
+          url: imageUrl,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: slug,
+      images: [imageUrl],
+    },
+  };
+}
 
 async function SlugImageView({
   params,

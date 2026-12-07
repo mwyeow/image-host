@@ -18,6 +18,7 @@
 
 export type Expiry = "1h" | "24h" | "never";
 
+export const URL = "https://gmi.mwyeow.dev";
 export const ME = "https://github.com/mwyeow";
 export const SOURCE_URL = "https://github.com/mwyeow/image-host";
 export const MAX_UPLOAD_BYTES = 20 * 1024 * 1024;
